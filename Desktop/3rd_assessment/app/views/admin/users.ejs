@@ -1,0 +1,58 @@
+<div class="hero">
+    <h1>User Management</h1>
+    <p>Monitor and manage all registered accounts from this central hub.</p>
+</div>
+
+<div class="card" style="background: var(--glass); border: 1px solid var(--glass-border); padding: 0; overflow: hidden;">
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+            <thead>
+                <tr style="background: rgba(255, 255, 255, 0.05); text-align: left; border-bottom: 1px solid var(--glass-border);">
+                    <th style="padding: 1.25rem;">User</th>
+                    <th style="padding: 1.25rem;">Email</th>
+                    <th style="padding: 1.25rem;">Role</th>
+                    <th style="padding: 1.25rem;">Joined</th>
+                    <th style="padding: 1.25rem; text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(u => { %>
+                    <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.03); transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.02)'" onmouseout="this.style.background='transparent'">
+                        <td style="padding: 1.25rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <img src="<%= u.profileImage || '/images/default-avatar.png' %>" class="profile-img" style="border: 2px solid var(--primary);">
+                                <span style="font-weight: 600; color: white;"><%= u.name %></span>
+                            </div>
+                        </td>
+                        <td style="padding: 1.25rem; color: #94a3b8;"><%= u.email %></td>
+                        <td style="padding: 1.25rem;">
+                            <span style="background: <%= u.role === 'admin' ? 'rgba(251, 191, 36, 0.1)' : 'rgba(99, 102, 241, 0.1)' %>; 
+                                         color: <%= u.role === 'admin' ? '#fbbf24' : '#818cf8' %>; 
+                                         padding: 0.25rem 0.75rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; border: 1px solid <%= u.role === 'admin' ? 'rgba(251, 191, 36, 0.2)' : 'rgba(99, 102, 241, 0.2)' %>;">
+                                <%= u.role %>
+                            </span>
+                        </td>
+                        <td style="padding: 1.25rem; color: #64748b; font-size: 0.85rem;"><%= u.createdAt.toLocaleDateString() %></td>
+                        <td style="padding: 1.25rem; text-align: right;">
+                            <% if (u._id.toString() !== user.id) { %>
+                                <form action="/users/<%= u._id %>?_method=DELETE" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to permanently delete this user?')">
+                                    <button type="submit" class="btn" style="background: rgba(239, 68, 68, 0.1); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.2); padding: 0.4rem 0.8rem; font-size: 0.8rem;">
+                                        Delete
+                                    </button>
+                                </form>
+                            <% } else { %>
+                                <span style="color: #475569; font-size: 0.75rem; font-style: italic;">You</span>
+                            <% } %>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<% if (users.length === 0) { %>
+    <div style="text-align: center; padding: 4rem; color: #64748b;">
+        <p>No other users found in the system.</p>
+    </div>
+<% } %>

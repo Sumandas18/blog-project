@@ -1,0 +1,28 @@
+<div style="max-width: 800px; margin: 2rem auto;">
+    <div class="card">
+        <h2>Edit Blog</h2>
+        <form action="/blogs/<%= blog._id %>?_method=PUT" method="POST" enctype="multipart/form-data" style="margin-top: 2rem;">
+            <div>
+                <label>Blog Title</label>
+                <input type="text" name="title" value="<%= blog.title %>" required>
+            </div>
+            <div>
+                <label>Featured Image (Leave blank to keep current)</label>
+                <% if (blog.image) { %>
+                    <div style="margin-bottom: 1rem;">
+                        <img src="<%= blog.image %>" style="width: 100px; border-radius: 0.5rem;">
+                    </div>
+                <% } %>
+                <input type="file" name="image" accept="image/*">
+            </div>
+            <div>
+                <label>Content</label>
+                <textarea name="content" rows="10" required><%= blog.content %></textarea>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">Update Blog</button>
+                <a href="/blogs/<%= blog._id %>" class="btn" style="background: #f1f5f9; color: #475569;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

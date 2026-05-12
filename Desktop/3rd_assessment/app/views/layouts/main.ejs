@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | BlogHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <h2 style="background: linear-gradient(to right, #6366f1, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">BlogHub</h2>
+        </div>
+        <div>
+            <a href="/blogs">Home</a>
+            <% if (user) { %>
+                <a href="/blogs/create">Create Blog</a>
+                <a href="/dashboard">Dashboard</a>
+                <% if (user.role === 'admin') { %>
+                    <a href="/users" style="color: #fbbf24;">Admin Users</a>
+                <% } %>
+                <a href="/logout">Logout</a>
+                <img src="<%= user.profileImage || '/images/default-avatar.png' %>" class="profile-img" style="vertical-align: middle; margin-left: 1rem;">
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            <% } %>
+        </div>
+    </nav>
+
+    <div class="container">
+        <% if (success && success.length > 0) { %>
+            <div class="flash flash-success"><%= success %></div>
+        <% } %>
+        <% if (error && error.length > 0) { %>
+            <div class="flash flash-error"><%= error %></div>
+        <% } %>
+
+        <%- body %>
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: #64748b; margin-top: 4rem;">
+        &copy; 2024 BlogHub. All rights reserved.
+    </footer>
+</body>
+</html>
