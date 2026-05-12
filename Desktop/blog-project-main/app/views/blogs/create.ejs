@@ -1,0 +1,23 @@
+<div style="max-width: 800px; margin: 2rem auto;">
+    <div class="card">
+        <h2>Create New Blog</h2>
+        <form action="/blogs" method="POST" enctype="multipart/form-data" style="margin-top: 2rem;">
+            <div>
+                <label>Blog Title</label>
+                <input type="text" name="title" required placeholder="Enter an engaging title">
+            </div>
+            <div>
+                <label>Featured Image</label>
+                <input type="file" name="image" accept="image/*">
+            </div>
+            <div>
+                <label>Content</label>
+                <textarea name="content" rows="10" required placeholder="Write your story here..."></textarea>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary">Publish Blog</button>
+                <a href="/blogs" class="btn" style="background: #f1f5f9; color: #475569;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="hero">
+    <h1>Explore Amazing Stories</h1>
+    <p>Discover insights, experiences, and expertise from our community.</p>
+</div>
+
+<div class="grid">
+    <% blogs.forEach(blog => { %>
+        <div class="blog-card">
+            <% if (blog.image) { %>
+                <img src="<%= blog.image %>" alt="<%= blog.title %>" class="blog-image">
+            <% } else { %>
+                <div style="height: 200px; background: #334155; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-image" style="font-size: 3rem; color: #475569;"></i>
+                </div>
+            <% } %>
+            <div class="blog-content">
+                <small style="color: #94a3b8;"><%= blog.createdAt.toDateString() %> | by <%= blog.author ? blog.author.name : 'Unknown author' %></small>
+                <h3 style="margin: 0.5rem 0;"><%= blog.title %></h3>
+                <p style="color: #cbd5e1; margin-bottom: 1.5rem;"><%= blog.content.substring(0, 100) %>...</p>
+                <a href="/blogs/<%= blog._id %>" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Read More</a>
+            </div>
+        </div>
+    <% }) %>
+</div>
+
+<% if (blogs.length === 0) { %>
+    <div style="text-align: center; padding: 4rem;">
+        <p>No blogs found. Be the first to create one!</p>
+        <a href="/blogs/create" class="btn btn-primary" style="margin-top: 1rem;">Create Blog</a>
+    </div>
+<% } %>

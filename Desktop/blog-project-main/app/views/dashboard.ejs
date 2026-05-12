@@ -1,0 +1,24 @@
+<div class="hero">
+    <h1>Welcome, <%= user.name %>!</h1>
+    <p>Manage your account and blogs from here.</p>
+</div>
+
+<div class="grid">
+    <div class="card" style="text-align: center;">
+        <img src="<%= user.profileImage || '/images/default-avatar.png' %>" style="width: 120px; height: 120px; border-radius: 50%; margin-bottom: 1rem; border: 4px solid #6366f1;">
+        <h3><%= user.name %></h3>
+        <p style="color: #64748b;"><%= user.email %></p>
+        <p><span style="background: #e0e7ff; color: #4338ca; padding: 0.25rem 0.75rem; border-radius: 1rem; font-size: 0.8rem; text-transform: uppercase;"><%= user.role %></span></p>
+    </div>
+
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+            <a href="/blogs/create" class="btn btn-primary">Create New Blog</a>
+            <a href="/blogs" class="btn" style="background: #e2e8f0; color: #1e293b;">Browse All Blogs</a>
+            <% if (user.role === 'admin') { %>
+                <a href="/users" class="btn" style="background: #fef3c7; color: #92400e;">Manage Users (Admin)</a>
+            <% } %>
+        </div>
+    </div>
+</div>
